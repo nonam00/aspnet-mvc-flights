@@ -1,0 +1,27 @@
+﻿services:
+  db:
+    image: postgres:16
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=dashboard
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    container_name: pg_flights_db
+
+  webapi:
+    build:
+      context: .
+      dockerfile: AspMvcFlightsApp/Dockerfile
+    restart: always
+    ports:
+      - "5000:8080"
+    container_name: flights_asp_mvc
+    depends_on:
+      - db
+
+volumes:
+  db_data:

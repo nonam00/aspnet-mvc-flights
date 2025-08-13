@@ -1,0 +1,54 @@
+﻿@model DashboardVm
+
+@{
+    ViewData["Title"] = "Dashboard Page";
+}
+
+<style>
+    .link-group {
+        margin: 20px;
+    }
+    .info-group {
+        display: flex;
+        flex-direction: row;
+        flex-grow: 1;
+        flex-wrap: nowrap;
+    }
+    .cities-list {
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+    }
+    .cities-list-item {
+        font-size: 25px;
+        display: inline;
+    }
+</style>
+
+<div class="text-center">
+    <h1 class="display-4">Dashboard</h1>
+    <div class="link-group">
+        <a asp-area="Dashboard" asp-controller="City" asp-action="Index" class="btn btn-primary btn-lg">Управление городами</a>
+        <a asp-area="Dashboard" asp-controller="Airport" asp-action="Index" class="btn btn-primary btn-lg">Управление аэропортами</a>
+    </div>
+    <div class="info-group">
+        <div class="w-50">
+            <h3>Количество городов: <b class="text-primary">@Model.CitiesCount</b></h3><br/>
+        </div>
+        <div class="w-50">
+            <h3>Количество аэропортов: <b class="text-primary">@Model.AirportsCount</b></h3><br/>
+        </div>
+    </div>
+    <div class="flex-column info-group">
+        <h4>Города с наибольшим количеством аэропортов:</h4>
+        <ul class="cities-list">
+            @foreach (var city in Model.LargestCities)
+            {
+                <li class="cities-list-item">
+                    <b class="text-primary">@city</b>
+                </li>
+            }
+        </ul>
+    </div>
+
+</div>
